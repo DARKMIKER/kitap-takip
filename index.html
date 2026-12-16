@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Kitap Takip</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kitap Takip" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #263348;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      position: relative;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: none; outline: none; cursor: pointer;
+      font-family: inherit; font-weight: 600; font-size: 14px;
+      border-radius: 12px; padding: 10px 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-green { background: var(--green); color: #06281e; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .btn-icon {
+      width: 36px; height: 36px; padding: 0;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; font-size: 16px;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    main { padding: 16px; }
+    .hidden { display: none !important; }
+
+    /* Book Card */
+    .book-list { display: flex; flex-direction: column; gap: 14px; }
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+    .book-top { display: flex; gap: 14px; align-items: flex-start; }
+    .book-cover {
+      width: 78px; height: 112px; flex-shrink: 0;
+      border-radius: 10px; overflow: hidden;
+      background: #334155;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .book-info { flex: 1; min-width: 0; }
+    .book-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .book-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .book-author { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .book-pub { margin: 2px 0 0; font-size: 11px; color: #64748b; }
+    .progress-wrap { margin-top: 10px; }
+    .progress-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; margin-bottom: 6px;
+    }
+    .progress-pages { font-weight: 700; color: var(--text); }
+    .progress-pct { color: var(--muted); font-weight: 600; }
+    .progress-bar {
+      height: 8px; border-radius: 99px; background: #0f172a; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), #fb7185);
+      transition: width 0.3s ease;
+    }
+    .book-actions { display: flex; gap: 8px; }
+    .book-actions .btn-read { flex: 1; padding: 11px 14px; font-size: 14px; }
+
+    /* Stats & History */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 10px; text-align: center;
+    }
+    .stat-val { font-size: 19px; font-weight: 800; color: var(--text); }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .stat-sub { font-size: 10px; color: #fb7185; margin-top: 2px; font-weight: 600; }
+
+    .filter-row {
+      display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px;
+    }
+    .chip {
+      background: var(--card); color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 99px; padding: 7px 13px;
+      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--accent-soft); color: #fda4af; border-color: var(--accent);
+    }
+
+    .log-list { display: flex; flex-direction: column; gap: 8px; }
+    .log-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .log-item.zero { opacity: 0.72; }
+    .log-left { min-width: 0; }
+    .log-date { font-size: 13px; font-weight: 700; color: var(--text); }
+    .log-book { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .log-badge {
+      padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      text-align: right;
+    }
+    .log-badge.pos { background: var(--green-soft); color: #34d399; }
+    .log-badge.zero { background: rgba(148, 163, 184, 0.12); color: var(--muted); }
+    .log-page-sub { font-size: 11px; color: var(--muted); text-align: right; margin-top: 2px; }
+    .del-btn {
+      background: transparent; border: none; color: #64748b;
+      font-size: 16px; cursor: pointer; padding: 6px; border-radius: 8px;
+    }
+    .del-btn:hover { color: var(--danger); background: rgba(239,68,68,0.12); }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 520px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex; padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 8px; z-index: 25;
+    }
+    .nav-btn {
+      flex: 1; background: transparent; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 4px; border-radius: 12px; cursor: pointer;
+      font-family: inherit; font-size: 11px; font-weight: 600;
+    }
+    .nav-btn .nav-ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: #fda4af; background: var(--accent-soft); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px); z-index: 50;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 540px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal {
+      width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+    .close-btn {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      width: 32px; height: 32px; border-radius: 10px; font-size: 16px; cursor: pointer;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 12px; font-size: 14px; font-family: inherit; outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hint-box {
+      background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #93c5fd; border-radius: 11px; padding: 10px 12px;
+      font-size: 12px; margin-bottom: 12px; line-height: 1.45;
+    }
+    .search-results {
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 260px; overflow-y: auto; margin-top: 10px;
+    }
+    .search-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      text-align: left; width: 100%; color: var(--text); font-family: inherit;
+    }
+    .search-item:hover { border-color: var(--accent); }
+    .search-thumb {
+      width: 40px; height: 56px; border-radius: 6px; object-fit: cover;
+      background: #334155; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .search-meta { flex: 1; min-width: 0; }
+    .search-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .search-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .divider-text {
+      text-align: center; font-size: 11px; color: var(--muted);
+      margin: 14px 0 10px; position: relative;
+    }
+    .empty-state {
+      text-align: center; padding: 36px 20px; color: var(--muted);
+      background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius);
+    }
+    .toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #052e16; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 99px; z-index: 90;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .app-version {
+      text-align: center;
+      margin-top: 22px;
+      padding-bottom: 4px;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      opacity: 0.42;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">📖</div>
+        <div>
+          <h1>Kitap Takip</h1>
+          <p id="headerSub">Kişisel Okuma Günlüğün</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-icon" id="btnBackup" title="Yedekle / Geri Yükle">💾</button>
+        <button class="btn btn-primary btn-sm" id="btnOpenAdd">+ Kitap Ekle</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Books View -->
+      <section id="viewBooks">
+        <div id="bookList" class="book-list"></div>
+      </section>
+
+      <!-- History View -->
+      <section id="viewHistory" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="statTotalPages">0</div>
+            <div class="stat-lbl">Toplam Sayfa</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statReadDays">0</div>
+            <div class="stat-lbl">Okunan Gün</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statBestVal">0</div>
+            <div class="stat-lbl">Rekor Gün</div>
+            <div class="stat-sub" id="statBestDate">-</div>
+          </div>
+        </div>
+        <div class="filter-row" id="historyFilters">
+          <button class="chip active" data-filter="all">Tümü (0)</button>
+          <button class="chip" data-filter="read">Okunan (0)</button>
+          <button class="chip" data-filter="empty">Boş Gün (0)</button>
+        </div>
+        <div id="logList" class="log-list"></div>
+      </section>
+      <div class="app-version">1.0.0</div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="navBooks">
+        <span class="nav-ico">📚</span>
+        <span>Kitaplığım</span>
+      </button>
+      <button class="nav-btn" id="navHistory">
+        <span class="nav-ico">🗓️</span>
+        <span>Geçmiş</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div id="modalAdd" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Kitap Ekle</h2>
+        <button class="close-btn" data-close="modalAdd">✕</button>
+      </div>
+      <div class="field">
+        <label>Kitap veya yazar adı ara</label>
+        <div style="display:flex; gap:8px;">
+          <input id="searchInput" class="input" type="text" placeholder="Örn: Suç ve Ceza, Şeker Portakalı..." />
+          <button id="btnSearchBook" class="btn btn-primary btn-sm">Ara</button>
+        </div>
+      </div>
+      <div id="searchStatus" style="font-size:12px; color:var(--muted); margin-top:4px;"></div>
+      <div id="searchResults" class="search-results"></div>
+
+      <div class="divider-text">— veya listede yoksa elle ekle —</div>
+      <form id="manualAddForm">
+        <div class="field">
+          <label>Kitap Adı *</label>
+          <input id="addTitle" class="input" type="text" required placeholder="Kitabın adı" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Yazar</label>
+            <input id="addAuthor" class="input" type="text" placeholder="Yazar adı" />
+          </div>
+          <div class="field">
+            <label>Toplam Sayfa</label>
+            <input id="addTotalPages" class="input" type="number" min="1" value="200" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Yayınevi (İsteğe bağlı)</label>
+          <input id="addPublisher" class="input" type="text" placeholder="Örn: DİB Yayınları" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Kitaplığa Ekle</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Read Log Modal -->
+  <div id="modalRead" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📖 Kitap Okudum</h2>
+        <button class="close-btn" data-close="modalRead">✕</button>
+      </div>
+      <form id="readForm">
+        <input type="hidden" id="readBookId" />
+        <div class="hint-box" id="readBookSummary"></div>
+        <div class="field">
+          <label>Tarih</label>
+          <input id="readDate" class="input" type="date" required />
+        </div>
+        <div class="field">
+          <label>Şu an hangi sayfadasın?</label>
+          <input id="readPage" class="input" type="number" min="0" required placeholder="Örn: 98" />
+        </div>
+        <div id="readDeltaPreview" style="font-size:13px; font-weight:600; color:#34d399; margin-bottom:14px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Kaydet</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Book Modal -->
+  <div id="modalEdit" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>✏️ Kitabı Düzenle</h2>
+        <button class="close-btn" data-close="modalEdit">✕</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editBookId" />
+        <div class="field">
+          <label>Kitap Adı</label>
+          <input id="editTitle" class="input" type="text" required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Yazar</label>
+            <input id="editAuthor" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label>Yayınevi</label>
+            <input id="editPublisher" class="input" type="text" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Kaldığın Sayfa</label>
+            <input id="editCurrentPage" class="input" type="number" min="0" required />
+          </div>
+          <div class="field">
+            <label>Toplam Sayfa</label>
+            <input id="editTotalPages" class="input" type="number" min="1" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Kapak Fotoğrafı Yükle (Galeri / Kamera)</label>
+          <input id="editCoverFile" class="input" type="file" accept="image/*" />
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button type="button" id="btnDeleteBook" class="btn btn-danger">Sil</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">Değişiklikleri Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div id="modalBackup" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>💾 Yedekle / Geri Yükle</h2>
+        <button class="close-btn" data-close="modalBackup">✕</button>
+      </div>
+      <div class="hint-box">
+        Okuma geçmişini kaybetmemek için istediğin zaman yedek dosyası indirebilir veya başka bir cihazda geri yükleyebilirsin.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button id="btnExportData" class="btn btn-primary">Yedeği İndir (.json)</button>
+        <label class="btn btn-secondary" style="cursor:pointer;">
+          Yedekten Geri Yükle (.json)
+          <input id="importDataInput" type="file" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+      <div style="text-align:center; margin-top:14px; font-size:11px; color:var(--muted); opacity:0.55; letter-spacing:0.5px;">Kitap Takip • 1.0.0</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Kaydedildi!</div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const STORAGE_KEY = 'kitap_takip_data_v3';
+
+      const DIB_COVER_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260">' +
+        '<rect width="180" height="260" fill="#6d7fb3"/>' +
+        '<path d="M0,0 L180,0 L180,145 Q90,115 0,70 Z" fill="#5b6ea3" opacity="0.55"/>' +
+        '<circle cx="122" cy="52" r="22" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>' +
+        '<circle cx="122" cy="52" r="15" fill="#e2e8f0" opacity="0.22"/>' +
+        '<text x="122" y="56" font-family="sans-serif" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">DİB</text>' +
+        '<rect x="0" y="168" width="180" height="58" fill="#1e3a8a"/>' +
+        '<rect x="0" y="168" width="42" height="58" fill="#6b3a2e"/>' +
+        '<text x="21" y="196" font-family="serif" font-size="13" font-weight="bold" fill="#f8fafc" text-anchor="middle">DİB</text>' +
+        '<text x="21" y="208" font-family="sans-serif" font-size="6" fill="#e2e8f0" text-anchor="middle">YAYINLARI</text>' +
+        '<rect x="42" y="168" width="44" height="58" fill="#f8fafc"/>' +
+        '<circle cx="64" cy="197" r="15" fill="#3b82f6" stroke="#16a34a" stroke-width="3"/>' +
+        '<circle cx="64" cy="181" r="4" fill="#ec4899"/>' +
+        '<text x="133" y="192" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">PEYGAMBERİMİZİN</text>' +
+        '<text x="133" y="207" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">HAYATI</text>' +
+        '<rect x="0" y="226" width="180" height="34" fill="#e2e8f0"/>' +
+        '<text x="64" y="246" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">İrfan YÜCEL</text>' +
+        '</svg>'
+      );
+
+      const LOCAL_CATALOG = [
+        { title: 'Peygamberimizin Hayatı', author: 'İrfan Yücel', publisher: 'DİB Yayınları', totalPages: 280, cover: DIB_COVER_SVG },
+        { title: 'Şeker Portakalı', author: 'José Mauro de Vasconcelos', publisher: 'Can Yayınları', totalPages: 184 },
+        { title: 'Suç ve Ceza', author: 'Fyodor Dostoyevski', publisher: 'İş Bankası Kültür Yayınları', totalPages: 687 },
+        { title: 'Kürk Mantolu Madonna', author: 'Sabahattin Ali', publisher: 'Yapı Kredi Yayınları', totalPages: 160 },
+        { title: 'Küçük Prens', author: 'Antoine de Saint-Exupéry', publisher: 'Can Yayınları', totalPages: 112 },
+        { title: 'Simyacı', author: 'Paulo Coelho', publisher: 'Can Yayınları', totalPages: 184 },
+        { title: 'Hayvan Çiftliği', author: 'George Orwell', publisher: 'Can Yayınları', totalPages: 152 },
+        { title: '1984', author: 'George Orwell', publisher: 'Can Yayınları', totalPages: 352 },
+        { title: 'Fareler ve İnsanlar', author: 'John Steinbeck', publisher: 'Sel Yayıncılık', totalPages: 111 },
+        { title: 'Dönüşüm', author: 'Franz Kafka', publisher: 'İş Bankası Kültür Yayınları', totalPages: 74 },
+        { title: 'Saatleri Ayarlama Enstitüsü', author: 'Ahmet Hamdi Tanpınar', publisher: 'Dergâh Yayınları', totalPages: 382 },
+        { title: 'Tutunamayanlar', author: 'Oğuz Atay', publisher: 'İletişim Yayınları', totalPages: 724 },
+        { title: 'İnce Memed 1', author: 'Yaşar Kemal', publisher: 'Yapı Kredi Yayınları', totalPages: 436 },
+        { title: 'Çalıkuşu', author: 'Reşat Nuri Güntekin', publisher: 'İnkılâp Kitabevi', totalPages: 544 },
+        { title: 'Sefiller', author: 'Victor Hugo', publisher: 'İş Bankası Kültür Yayınları', totalPages: 1724 },
+        { title: 'Nutuk', author: 'Mustafa Kemal Atatürk', publisher: 'Yapı Kredi Yayınları', totalPages: 600 },
+        { title: 'Beyaz Zambaklar Ülkesinde', author: 'Grigory Petrov', publisher: 'Koridor Yayıncılık', totalPages: 248 },
+        { title: 'İnsan Ne İle Yaşar?', author: 'Lev Tolstoy', publisher: 'İş Bankası Kültür Yayınları', totalPages: 112 },
+        { title: 'Satranç', author: 'Stefan Zweig', publisher: 'İş Bankası Kültür Yayınları', totalPages: 84 },
+        { title: 'Bilinmeyen Bir Kadının Mektubu', author: 'Stefan Zweig', publisher: 'İş Bankası Kültür Yayınları', totalPages: 68 }
+      ];
+
+      function buildDefaultState() {
+        const bookId = 'book-peygamberimizin-hayati';
+        const rawEntries = [
+          ['2026-11-12', 17], ['2026-11-13', 17], ['2026-11-14', 25], ['2026-11-15', 25],
+          ['2026-11-16', 31], ['2026-11-17', 31], ['2026-11-18', 31], ['2026-11-19', 31],
+          ['2026-11-20', 31], ['2026-11-21', 31], ['2026-11-22', 31], ['2026-11-23', 35],
+          ['2026-11-24', 35], ['2026-11-25', 53], ['2026-11-26', 53], ['2026-11-27', 53],
+          ['2026-11-28', 53], ['2026-11-29', 61], ['2026-11-30', 69], ['2026-12-01', 73],
+          ['2026-12-02', 78], ['2026-12-03', 78], ['2026-12-04', 78], ['2026-12-05', 78],
+          ['2026-12-06', 78], ['2026-12-07', 78], ['2026-12-08', 83], ['2026-12-09', 83],
+          ['2026-12-10', 83], ['2026-12-11', 83], ['2026-12-12', 83], ['2026-12-13', 88],
+          ['2026-12-14', 88], ['2026-12-15', 91]
+        ];
+        let prev = 0;
+        const logs = rawEntries.map((pair, idx) => {
+          const date = pair[0];
+          const page = pair[1];
+          const delta = Math.max(0, page - prev);
+          const item = {
+            id: 'log-init-' + idx,
+            bookId: bookId,
+            date: date,
+            fromPage: prev,
+            toPage: page,
+            pagesRead: delta
+          };
+          prev = page;
+          return item;
+        });
+        return {
+          books: [
+            {
+              id: bookId,
+              title: 'Peygamberimizin Hayatı',
+              author: 'İrfan Yücel',
+              publisher: 'DİB Yayınları',
+              totalPages: 280,
+              currentPage: 91,
+              cover: DIB_COVER_SVG
+            }
+          ],
+          logs: logs
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.books) && Array.isArray(parsed.logs)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        const def = buildDefaultState();
+        saveState(def);
+        return def;
+      }
+
+      function saveState(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          showToast('Depolama dolu olabilir, kapak görselini küçültün.');
+        }
+      }
+
+      let state = loadState();
+      let currentTab = 'books';
+      let historyFilter = 'all';
+      let pendingEditCover = null;
+
+      function normalizeTR(str) {
+        return (str || '')
+          .toLocaleLowerCase('tr-TR')
+          .replace(/[-–—_.,:;!?()]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function makeFallbackCover(title, author) {
+        const safeT = (title || 'Kitap').slice(0, 26);
+        const safeA = (author || '').slice(0, 22);
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260">' +
+          '<rect width="180" height="260" fill="#1e293b"/>' +
+          '<rect x="0" y="0" width="14" height="260" fill="#e11d48"/>' +
+          '<text x="96" y="110" font-family="sans-serif" font-size="14" font-weight="bold" fill="#f8fafc" text-anchor="middle">' + safeT.replace(/[<>&]/g, '') + '</text>' +
+          '<text x="96" y="142" font-family="sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">' + safeA.replace(/[<>&]/g, '') + '</text>' +
+          '</svg>'
+        );
+      }
+
+      function formatDateTR(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const months = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+        const days = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+        return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ' • ' + days[d.getDay()];
+      }
+
+      function formatShortDateTR(iso) {
+        if (!iso) return '-';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const months = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+        return Number(parts[2]) + ' ' + months[Number(parts[1]) - 1];
+      }
+
+      function todayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      function renderBooks() {
+        const container = document.getElementById('bookList');
+        const sub = document.getElementById('headerSub');
+        sub.textContent = state.books.length + ' kitap • ' + state.logs.length + ' kayıt';
+
+        if (!state.books.length) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+            '<div style="font-size:34px; margin-bottom:8px;">📚</div>' +
+            '<div style="font-weight:700; color:var(--text); margin-bottom:6px;">Henüz kitap eklemedin</div>' +
+            '<div style="font-size:13px;">Sağ üstteki <b>+ Kitap Ekle</b> butonuna dokunarak ilk kitabını ekle.</div>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = state.books.map((book) => {
+          const total = Math.max(1, Number(book.totalPages) || 1);
+          const cur = Math.max(0, Number(book.currentPage) || 0);
+          const pct = Math.min(100, Math.round((cur / total) * 100));
+          const coverSrc = book.cover || makeFallbackCover(book.title, book.author);
+          return (
+            '<div class="book-card">' +
+              '<div class="book-top">' +
+                '<div class="book-cover"><img src="' + coverSrc + '" alt="Kapak" /></div>' +
+                '<div class="book-info">' +
+                  '<div class="book-header-row">' +
+                    '<div>' +
+                      '<h3 class="book-title">' + escapeHtml(book.title) + '</h3>' +
+                      '<div class="book-author">' + escapeHtml(book.author || 'Yazar belirtilmedi') + '</div>' +
+                      (book.publisher ? '<div class="book-pub">' + escapeHtml(book.publisher) + '</div>' : '') +
+                    '</div>' +
+                    '<button class="btn btn-icon btn-edit-book" data-id="' + escapeHtml(book.id) + '" title="Düzenle">✏️</button>' +
+                  '</div>' +
+                  '<div class="progress-wrap">' +
+                    '<div class="progress-meta">' +
+                      '<span class="progress-pages">Sayfa ' + cur + ' / ' + total + '</span>' +
+                      '<span class="progress-pct">%' + pct + '</span>' +
+                    '</div>' +
+                    '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="book-actions">' +
+                '<button class="btn btn-primary btn-read" data-id="' + escapeHtml(book.id) + '">📖 Kitap Okudum</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.querySelectorAll('.btn-read').forEach((btn) => {
+          btn.addEventListener('click', () => openReadModal(btn.getAttribute('data-id')));
+        });
+        container.querySelectorAll('.btn-edit-book').forEach((btn) => {
+          btn.addEventListener('click', () => openEditModal(btn.getAttribute('data-id')));
+        });
+      }
+
+      function renderHistory() {
+        const logs = state.logs.slice().sort((a, b) => {
+          if (b.date !== a.date) return b.date.localeCompare(a.date);
+          return String(b.id).localeCompare(String(a.id));
+        });
+
+        let totalPages = 0;
+        let readDays = 0;
+        let emptyDays = 0;
+        let bestLog = null;
+
+        logs.forEach((l) => {
+          const p = Number(l.pagesRead) || 0;
+          totalPages += p;
+          if (p > 0) {
+            readDays++;
+            if (!bestLog || p > bestLog.pagesRead) bestLog = l;
+          } else {
+            emptyDays++;
+          }
+        });
+
+        document.getElementById('statTotalPages').textContent = totalPages + ' syf';
+        document.getElementById('statReadDays').textContent = readDays + ' gün';
+        document.getElementById('statBestVal').textContent = bestLog ? (bestLog.pagesRead + ' syf') : '0';
+        document.getElementById('statBestDate').textContent = bestLog ? formatShortDateTR(bestLog.date) : '-';
+
+        const chips = document.querySelectorAll('#historyFilters .chip');
+        chips.forEach((c) => {
+          const f = c.getAttribute('data-filter');
+          c.classList.toggle('active', f === historyFilter);
+          if (f === 'all') c.textContent = 'Tümü (' + logs.length + ')';
+          if (f === 'read') c.textContent = 'Okunan (' + readDays + ')';
+          if (f === 'empty') c.textContent = 'Boş Gün (' + emptyDays + ')';
+        });
+
+        const filtered = logs.filter((l) => {
+          if (historyFilter === 'read') return (Number(l.pagesRead) || 0) > 0;
+          if (historyFilter === 'empty') return (Number(l.pagesRead) || 0) === 0;
+          return true;
+        });
+
+        const list = document.getElementById('logList');
+        if (!filtered.length) {
+          list.innerHTML = '<div class="empty-state">Bu filtrede kayıt bulunamadı.</div>';
+          return;
+        }
+
+        const bookMap = {};
+        state.books.forEach((b) => { bookMap[b.id] = b.title; });
+
+        list.innerHTML = filtered.map((l) => {
+          const p = Number(l.pagesRead) || 0;
+          const bTitle = bookMap[l.bookId] || 'Silinmiş Kitap';
+          return (
+            '<div class="log-item ' + (p === 0 ? 'zero' : '') + '">' +
+              '<div class="log-left">' +
+                '<div class="log-date">' + escapeHtml(formatDateTR(l.date)) + '</div>' +
+                '<div class="log-book">' + escapeHtml(bTitle) + '</div>' +
+              '</div>' +
+              '<div class="log-right">' +
+                '<div>' +
+                  '<div class="log-badge ' + (p > 0 ? 'pos' : 'zero') + '">' + (p > 0 ? ('+' + p + ' syf') : 'Okunmadı') + '</div>' +
+                  '<div class="log-page-sub">Sayfa ' + l.toPage + '</div>' +
+                '</div>' +
+                '<button class="del-btn" data-log-id="' + escapeHtml(l.id) + '" title="Kaydı Sil">🗑️</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        list.querySelectorAll('.del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-log-id');
+            if (!confirm('Bu okuma kaydını silmek istiyor musun?')) return;
+            state.logs = state.logs.filter((x) => x.id !== id);
+            saveState(state);
+            renderHistory();
+            renderBooks();
+            showToast('Kayıt silindi');
+          });
+        });
+      }
+
+      function openReadModal(bookId) {
+        const book = state.books.find((b) => b.id === bookId);
+        if (!book) return;
+        document.getElementById('readBookId').value = book.id;
+        document.getElementById('readBookSummary').innerHTML =
+          '<b>' + escapeHtml(book.title) + '</b><br>Son kaldığın sayfa: <b>' + book.currentPage + '</b> / ' + book.totalPages;
+        document.getElementById('readDate').value = todayISO();
+        const pageInput = document.getElementById('readPage');
+        pageInput.value = book.currentPage;
+        updateReadDeltaPreview(book.currentPage, book.currentPage);
+        openModal('modalRead');
+        setTimeout(() => { pageInput.focus(); pageInput.select(); }, 80);
+      }
+
+      function updateReadDeltaPreview(prevPage, newPage) {
+        const el = document.getElementById('readDeltaPreview');
+        const diff = Number(newPage) - Number(prevPage);
+        if (isNaN(diff)) { el.textContent = ''; return; }
+        if (diff > 0) {
+          el.style.color = '#34d399';
+          el.textContent = 'Bugün +' + diff + ' sayfa okumuş olacaksın!';
+        } else if (diff === 0) {
+          el.style.color = '#94a3b8';
+          el.textContent = 'Aynı sayfada kaldın (0 sayfa olarak kaydedilir).';
+        } else {
+          el.style.color = '#f59e0b';
+          el.textContent = 'Kaldığın sayfa geriye güncellenecek (' + newPage + '. sayfa).';
+        }
+      }
+
+      document.getElementById('readPage').addEventListener('input', () => {
+        const bookId = document.getElementById('readBookId').value;
+        const book = state.books.find((b) => b.id === bookId);
+        if (!book) return;
+        updateReadDeltaPreview(book.currentPage, document.getElementById('readPage').value);
+      });
+
+      document.getElementById('readForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const bookId = document.getElementById('readBookId').value;
+        const book = state.books.find((b) => b.id === bookId);
+        if (!book) return;
+        const date = document.getElementById('readDate').value || todayISO();
+        const newPage = Math.max(0, parseInt(document.getElementById('readPage').value, 10) || 0);
+        const prevPage = Number(book.currentPage) || 0;
+        const delta = Math.max(0, newPage - prevPage);
+
+        book.currentPage = newPage;
+        if (newPage > book.totalPages) book.totalPages = newPage;
+
+        state.logs.push({
+          id: 'log-' + Date.now(),
+          bookId: book.id,
+          date: date,
+          fromPage: prevPage,
+          toPage: newPage,
+          pagesRead: delta
+        });
+
+        saveState(state);
+        closeModal('modalRead');
+        renderBooks();
+        if (currentTab === 'history') renderHistory();
+        showToast(delta > 0 ? ('+' + delta + ' sayfa kaydedildi!') : 'Kayıt eklendi');
+      });
+
+      function openEditModal(bookId) {
+        const book = state.books.find((b) => b.id === bookId);
+        if (!book) return;
+        pendingEditCover = null;
+        document.getElementById('editBookId').value = book.id;
+        document.getElementById('editTitle').value = book.title;
+        document.getElementById('editAuthor').value = book.author || '';
+        document.getElementById('editPublisher').value = book.publisher || '';
+        document.getElementById('editCurrentPage').value = book.currentPage || 0;
+        document.getElementById('editTotalPages').value = book.totalPages || 200;
+        document.getElementById('editCoverFile').value = '';
+        openModal('modalEdit');
+      }
+
+      document.getElementById('editCoverFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const maxW = 320;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            pendingEditCover = canvas.toDataURL('image/jpeg', 0.78);
+            showToast('Kapak fotoğrafı hazır');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('editForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const bookId = document.getElementById('editBookId').value;
+        const book = state.books.find((b) => b.id === bookId);
+        if (!book) return;
+        book.title = document.getElementById('editTitle').value.trim() || book.title;
+        book.author = document.getElementById('editAuthor').value.trim();
+        book.publisher = document.getElementById('editPublisher').value.trim();
+        book.currentPage = Math.max(0, parseInt(document.getElementById('editCurrentPage').value, 10) || 0);
+        book.totalPages = Math.max(1, parseInt(document.getElementById('editTotalPages').value, 10) || 200);
+        if (pendingEditCover) book.cover = pendingEditCover;
+
+        saveState(state);
+        closeModal('modalEdit');
+        renderBooks();
+        showToast('Kitap güncellendi');
+      });
+
+      document.getElementById('btnDeleteBook').addEventListener('click', () => {
+        const bookId = document.getElementById('editBookId').value;
+        if (!confirm('Bu kitabı ve ona ait okuma geçmişini silmek istiyor musun?')) return;
+        state.books = state.books.filter((b) => b.id !== bookId);
+        state.logs = state.logs.filter((l) => l.bookId !== bookId);
+        saveState(state);
+        closeModal('modalEdit');
+        renderBooks();
+        if (currentTab === 'history') renderHistory();
+        showToast('Kitap silindi');
+      });
+
+      async function performSearch() {
+        const rawQ = document.getElementById('searchInput').value.trim();
+        const normQ = normalizeTR(rawQ);
+        const statusEl = document.getElementById('searchStatus');
+        const resultsEl = document.getElementById('searchResults');
+
+        if (!normQ) {
+          statusEl.textContent = 'Aramak için bir kitap veya yazar adı yaz.';
+          resultsEl.innerHTML = '';
+          return;
+        }
+
+        const terms = normQ.split(' ').filter(Boolean);
+        const localMatches = LOCAL_CATALOG.filter((item) => {
+          const hay = normalizeTR(item.title + ' ' + item.author + ' ' + (item.publisher || ''));
+          return terms.every((t) => hay.includes(t));
+        });
+
+        renderSearchResults(localMatches);
+        statusEl.textContent = localMatches.length ? (localMatches.length + ' yerel sonuç bulundu, internetten de aranıyor...') : 'İnternetten aranıyor...';
+
+        try {
+          const resp = await fetch('https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(normQ) + '&maxResults=8');
+          if (!resp.ok) throw new Error('API hatası');
+          const data = await resp.json();
+          const remote = (data.items || []).map((it) => {
+            const v = it.volumeInfo || {};
+            let thumb = v.imageLinks && (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail) || '';
+            if (thumb.startsWith('http://')) thumb = thumb.replace('http://', 'https://');
+            return {
+              title: v.title || 'İsimsiz Kitap',
+              author: (v.authors && v.authors.join(', ')) || '',
+              publisher: v.publisher || '',
+              totalPages: v.pageCount || 200,
+              cover: thumb
+            };
+          });
+
+          const combined = localMatches.slice();
+          remote.forEach((r) => {
+            const dup = combined.some((c) => normalizeTR(c.title) === normalizeTR(r.title));
+            if (!dup) combined.push(r);
+          });
+
+          renderSearchResults(combined);
+          statusEl.textContent = combined.length ? (combined.length + ' sonuç bulundu. Eklemek istediğin kitaba dokun:') : 'Sonuç bulunamadı, aşağıdan elle ekleyebilirsin.';
+        } catch (err) {
+          statusEl.textContent = localMatches.length
+            ? (localMatches.length + ' yerel sonuç listelendi (çevrimdışı mod).')
+            : 'İnternet araması yapılamadı, aşağıdan elle ekleyebilirsin.';
+        }
+      }
+
+      function renderSearchResults(items) {
+        const resultsEl = document.getElementById('searchResults');
+        if (!items.length) { resultsEl.innerHTML = ''; return; }
+        resultsEl.innerHTML = items.map((it, idx) => (
+          '<button type="button" class="search-item" data-idx="' + idx + '">' +
+            (it.cover
+              ? '<img class="search-thumb" src="' + escapeHtml(it.cover) + '" alt="" />'
+              : '<div class="search-thumb">📘</div>') +
+            '<div class="search-meta">' +
+              '<div class="search-title">' + escapeHtml(it.title) + '</div>' +
+              '<div class="search-sub">' + escapeHtml(it.author || 'Yazar yok') + (it.publisher ? ' • ' + escapeHtml(it.publisher) : '') + ' • ' + (it.totalPages || 200) + ' syf</div>' +
+            '</div>' +
+            '<span style="color:#fda4af; font-weight:700; font-size:18px;">+</span>' +
+          '</button>'
+        )).join('');
+
+        resultsEl.querySelectorAll('.search-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = items[Number(btn.getAttribute('data-idx'))];
+            if (!chosen) return;
+            addBookToLibrary(chosen);
+          });
+        });
+      }
+
+      function addBookToLibrary(bookObj) {
+        state.books.unshift({
+          id: 'book-' + Date.now(),
+          title: bookObj.title,
+          author: bookObj.author || '',
+          publisher: bookObj.publisher || '',
+          totalPages: Math.max(1, Number(bookObj.totalPages) || 200),
+          currentPage: 0,
+          cover: bookObj.cover || ''
+        });
+        saveState(state);
+        closeModal('modalAdd');
+        renderBooks();
+        showToast('Kitap eklendi!');
+      }
+
+      document.getElementById('btnOpenAdd').addEventListener('click', () => {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchStatus').textContent = '';
+        document.getElementById('searchResults').innerHTML = '';
+        document.getElementById('manualAddForm').reset();
+        openModal('modalAdd');
+      });
+
+      document.getElementById('btnSearchBook').addEventListener('click', performSearch);
+      document.getElementById('searchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); performSearch(); }
+      });
+
+      document.getElementById('manualAddForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('addTitle').value.trim();
+        if (!title) return;
+        addBookToLibrary({
+          title: title,
+          author: document.getElementById('addAuthor').value.trim(),
+          publisher: document.getElementById('addPublisher').value.trim(),
+          totalPages: parseInt(document.getElementById('addTotalPages').value, 10) || 200,
+          cover: ''
+        });
+      });
+
+      // Backup / Restore
+      document.getElementById('btnBackup').addEventListener('click', () => openModal('modalBackup'));
+      document.getElementById('btnExportData').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kitap-takip-yedek-' + todayISO() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Yedek indirildi!');
+      });
+
+      document.getElementById('importDataInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.books) || !Array.isArray(parsed.logs)) {
+              throw new Error('Geçersiz dosya');
+            }
+            state = parsed;
+            saveState(state);
+            closeModal('modalBackup');
+            renderBooks();
+            if (currentTab === 'history') renderHistory();
+            showToast('Yedek başarıyla yüklendi!');
+          } catch (err) {
+            alert('Geçersiz yedek dosyası.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Navigation & Filters & Modal Close
+      document.getElementById('navBooks').addEventListener('click', () => {
+        currentTab = 'books';
+        document.getElementById('viewBooks').classList.remove('hidden');
+        document.getElementById('viewHistory').classList.add('hidden');
+        document.getElementById('navBooks').classList.add('active');
+        document.getElementById('navHistory').classList.remove('active');
+        renderBooks();
+      });
+
+      document.getElementById('navHistory').addEventListener('click', () => {
+        currentTab = 'history';
+        document.getElementById('viewBooks').classList.add('hidden');
+        document.getElementById('viewHistory').classList.remove('hidden');
+        document.getElementById('navBooks').classList.remove('active');
+        document.getElementById('navHistory').classList.add('active');
+        renderHistory();
+      });
+
+      document.querySelectorAll('#historyFilters .chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          historyFilter = chip.getAttribute('data-filter');
+          renderHistory();
+        });
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+        bg.addEventListener('click', (e) => {
+          if (e.target === bg) bg.classList.add('hidden');
+        });
+      });
+
+      // Register Service Worker for offline PWA installation
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      renderBooks();
+    })();
+  </script>
+</body>
+</html>
