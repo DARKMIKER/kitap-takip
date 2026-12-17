@@ -281,8 +281,50 @@
       font-size: 11px;
       letter-spacing: 0.8px;
       color: var(--muted);
-      opacity: 0.42;
+      opacity: 0.48;
       user-select: none;
+      cursor: pointer;
+    }
+    .update-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0 14px;
+    }
+    .ver-pill {
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .ver-pill.old {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .ver-pill.new {
+      background: var(--green-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .update-notes {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .update-notes ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .update-notes li {
+      margin-bottom: 4px;
+      color: var(--text);
     }
   </style>
 </head>
@@ -332,7 +374,7 @@
         </div>
         <div id="logList" class="log-list"></div>
       </section>
-      <div class="app-version">1.0.1</div>
+      <div class="app-version" id="appVersionFooter" title="Güncelleme kontrol etmek için dokun">1.1.0</div>
     </main>
 
     <nav class="bottom-nav">
@@ -469,13 +511,40 @@
         Okuma geçmişini kaybetmemek için istediğin zaman yedek dosyası indirebilir veya başka bir cihazda geri yükleyebilirsin.
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
+        <button id="btnCheckUpdateManual" class="btn btn-green">🔄 GitHub'dan Güncelleme Kontrol Et</button>
         <button id="btnExportData" class="btn btn-primary">Yedeği İndir (.json)</button>
         <label class="btn btn-secondary" style="cursor:pointer;">
           Yedekten Geri Yükle (.json)
           <input id="importDataInput" type="file" accept=".json,application/json" style="display:none;" />
         </label>
       </div>
-      <div style="text-align:center; margin-top:14px; font-size:11px; color:var(--muted); opacity:0.55; letter-spacing:0.5px;">Kitap Takip • 1.0.1</div>
+      <div style="text-align:center; margin-top:14px; font-size:11px; color:var(--muted); opacity:0.55; letter-spacing:0.5px;">Kitap Takip • 1.1.0</div>
+    </div>
+  </div>
+
+  <!-- Update Available Modal -->
+  <div id="modalUpdate" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🚀 Yeni Güncelleme Var!</h2>
+        <button class="close-btn" data-close="modalUpdate">✕</button>
+      </div>
+      <div class="update-badge-row">
+        <span class="ver-pill old" id="updOldVer">1.1.0</span>
+        <span style="color:var(--muted); font-weight:700;">➔</span>
+        <span class="ver-pill new" id="updNewVer">1.2.0</span>
+      </div>
+      <div class="update-notes" id="updNotesBox">
+        <div style="font-size:12px; font-weight:700; color:var(--muted);">Yenilikler</div>
+        <ul id="updNotesList"></ul>
+      </div>
+      <div class="hint-box" style="margin-bottom:14px;">
+        Güncelleme GitHub'dan otomatik çekilecek. Kayıtlı kitapların ve okuma geçmişin silinmez.
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" data-close="modalUpdate">Sonra</button>
+        <button type="button" id="btnApplyUpdate" class="btn btn-primary" style="flex:1;">⬇️ Şimdi Güncelle</button>
+      </div>
     </div>
   </div>
 
@@ -485,7 +554,9 @@
     (function() {
       'use strict';
 
+      const APP_VERSION = '1.1.0';
       const STORAGE_KEY = 'kitap_takip_data_v3';
+      const LAST_VER_KEY = 'kitap_takip_last_ver';
 
       const DIB_COVER_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260">' +
@@ -1106,12 +1177,112 @@
         });
       });
 
-      // Register Service Worker for offline PWA installation
+      // --- Otomatik GitHub Güncelleme Sistemi ---
+      let pendingRemoteVersion = null;
+      let lastUpdateCheckAt = 0;
+
+      function isNewerVersion(remoteVer, localVer) {
+        const r = String(remoteVer || '').split('.').map((n) => parseInt(n, 10) || 0);
+        const l = String(localVer || '').split('.').map((n) => parseInt(n, 10) || 0);
+        const len = Math.max(r.length, l.length);
+        for (let i = 0; i < len; i++) {
+          const rv = r[i] || 0;
+          const lv = l[i] || 0;
+          if (rv > lv) return true;
+          if (rv < lv) return false;
+        }
+        return false;
+      }
+
+      function showUpdateModal(remoteData) {
+        pendingRemoteVersion = remoteData.version;
+        document.getElementById('updOldVer').textContent = APP_VERSION;
+        document.getElementById('updNewVer').textContent = remoteData.version;
+        const listEl = document.getElementById('updNotesList');
+        const notes = Array.isArray(remoteData.notes) && remoteData.notes.length
+          ? remoteData.notes
+          : ['Performans iyileştirmeleri ve hata düzeltmeleri'];
+        listEl.innerHTML = notes.map((n) => '<li>' + escapeHtml(n) + '</li>').join('');
+        const applyBtn = document.getElementById('btnApplyUpdate');
+        applyBtn.disabled = false;
+        applyBtn.textContent = '⬇️ Şimdi Güncelle';
+        closeModal('modalBackup');
+        openModal('modalUpdate');
+      }
+
+      async function checkForUpdate(manual) {
+        if (location.protocol === 'file:') {
+          if (manual) showToast('Yerel dosyada güncelleme kontrolü yapılamaz.');
+          return;
+        }
+        const now = Date.now();
+        if (!manual && now - lastUpdateCheckAt < 60000) return;
+        lastUpdateCheckAt = now;
+
+        if (manual) showToast('GitHub kontrol ediliyor...');
+
+        try {
+          const resp = await fetch('./version.json?t=' + now, { cache: 'no-store' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (data && data.version && isNewerVersion(data.version, APP_VERSION)) {
+            showUpdateModal(data);
+          } else if (manual) {
+            showToast('✅ Uygulaman en güncel sürümde (' + APP_VERSION + ')');
+          }
+        } catch (err) {
+          if (manual) showToast('Güncelleme kontrol edilemedi (internetini kontrol et).');
+        }
+      }
+
+      async function applyUpdateNow() {
+        const btn = document.getElementById('btnApplyUpdate');
+        btn.disabled = true;
+        btn.textContent = '⏳ GitHub\'dan indiriliyor...';
+
+        try {
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((r) => r.update().catch(() => {})));
+          }
+        } catch (e) {}
+
+        const targetVer = encodeURIComponent(pendingRemoteVersion || Date.now());
+        window.location.replace('./index.html?update=' + targetVer + '&t=' + Date.now());
+      }
+
+      document.getElementById('btnApplyUpdate').addEventListener('click', applyUpdateNow);
+      document.getElementById('btnCheckUpdateManual').addEventListener('click', () => checkForUpdate(true));
+      document.getElementById('appVersionFooter').addEventListener('click', () => checkForUpdate(true));
+
+      // Güncelleme sonrası URL temizliği ve başarı bildirimi
+      try {
+        if (window.location.search.indexOf('update=') !== -1) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+        const prevVer = localStorage.getItem(LAST_VER_KEY);
+        if (prevVer && prevVer !== APP_VERSION) {
+          setTimeout(() => showToast('🎉 ' + APP_VERSION + ' sürümüne güncellendi!'), 350);
+        }
+        localStorage.setItem(LAST_VER_KEY, APP_VERSION);
+      } catch (e) {}
+
+      // Register Service Worker for offline PWA installation & controlled updates
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
         });
       }
+
+      // Uygulama açılışında ve arka plandan dönüldüğünde otomatik güncelleme kontrolü
+      setTimeout(() => checkForUpdate(false), 700);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) checkForUpdate(false);
+      });
 
       renderBooks();
     })();
